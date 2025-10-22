@@ -3,3 +3,7 @@ pandas
 matplotlib
 seaborn
 numpy
+polars
+
+psycopg2-binary 
+python-dotenv

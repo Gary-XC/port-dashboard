@@ -2,6 +2,7 @@
     "cSpell.words": [
         "getconn",
         "minconn",
-        "nrows"
+        "nrows",
+        "putconn"
     ]
 }

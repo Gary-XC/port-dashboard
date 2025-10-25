@@ -65,7 +65,7 @@ def generate(nrows: int, filename: str):
 
     # Create Polars DataFrame and write to CSV with explicit delimiter
     df = pl.DataFrame(columns)
-    df.write_csv(filename, separator=',',include_header=True)  # Ensure comma is used as the delimiter
+    df.write_csv(filename, separator=',',include_header=True)  # Ensuring that commas are used as the delimiter
 
-# Generate 100,000 rows of data with random order_date and save to CSV
-generate(100_000_000, "sales-performance/sales_data.csv")
+# Generating a million rows of data with random order_date and save to CSV
+generate(100_000, "sales-performance/sales_data.csv")

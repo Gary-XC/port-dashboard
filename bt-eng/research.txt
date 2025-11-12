@@ -1,0 +1,93 @@
+https://www.luxalgo.com/blog/how-to-build-a-backtesting-engine-in-python/
+
+Given what is known at each point in time, what would have happened if trades happened according to our strategy
+
+What Back Testing Engines Do:
+1. Takes historical data(prices, volume)
+2. Applies the trading rules/signals to the data (based on the strategy/model given?)
+3. Simulates the orders, fills, portfolio updates and performance metrics as if it was live trading (would be cool to have a live updating total of the starting amount as trades go on)
+
+Importance:
+- allows researchers to see how a strategy would perform on historical data
+- allows the bridging of the gap between theoretical and real performance
+
+Problems:
+- past performance does not guarantee that future results will be the same
+- unless the engine has the realities of the market, the results will be misleading
+    - transaction costs: expenses when buying or selling goods or services, which can cut into net investment returns and total trading capital (https://www.investopedia.com/terms/t/transactioncosts.asp) (fraction of the trade value(position) that goes to the trading platform, which reduces net returns and trading capital)
+    - latency: delay between a traders action and the execution of the trade (https://www.euronext.com/en/news/understanding-latency-stock-exchange-orders-sent-wireless-microwave-networks)
+    - slippage: difference between the expected price of a trade and the price that the trade is executed, can either benefit or disadvantage the trader, happens during periods of high volatility, and for large orders where there is not enough volume at the chosen price(expected) (https://www.investopedia.com/terms/s/slippage.asp)
+    - bid/ask spreads: range between the buying and selling prices, shows the highest price a buyer is willing to pay for a security and the lowest price that a selling will accept. Bids represent the demand and asks represent the supply for the security. The closer together the spread the more liquidity there is for the security (https://www.investopedia.com/terms/b/bid-askspread.asp)
+    - liquidity: how easy an asset can be converted to cash without affecting the market price, the easier and faster an asset can be transformed back into cash the more liquid the asset is. Measures the extent that a market allows assets to be bought and sold at stable prices. (https://www.investopedia.com/terms/l/liquidity.asp)
+
+Components of a Back Testing Engine:
+1. Data Collection & Handler: Handles ingestion, cleaning, alignment, and storage of historical market data
+    - yfinance/alpha vantage for historical data into a database - have to find a way to check wether or not the requested stock/date is included or not (if it is, then just pull that data otherwise call yfinance to upload the data to the database)
+    - will be constrained by the frequency of stock prices data that is readily available
+    - provides 1 step or bar per loop of historical data to the engine so that the engine can't peek into the future
+2. Strategy Framework Module: Includes trading logic—signal generation, filters, timing, and position sizing
+    - trading logic is here
+    - generates signals of when to buy a stock, should not handle the portfolio updates
+3. Backtesting / Portfolio / Position Manager Module: Simulates how the strategy would execute in the market: loops through data, applies signals, updates portfolio, logs trades
+    - Keeps track of:
+        - cash
+        - positions
+        - equity
+        - Profit and loss (both realized and unrealized)
+    - Applies the risk and position sizing after each trade (eg. 5% of capital per trade)
+4. Performance & Reporting Module Execution/Broker simulation: Calculates output metrics (returns, drawdown, risk ratios), visualizes equity curves and trade logs, and helps you compare variants
+    - models how trades are filled:
+        - filled instantly on the next bar open (simple)
+        - takes into account slippage commissions and partial fills 
+    - converts the signals into trades
+5. Performance Tracker: Records the trades, equity curves and draw downs
+    - using Sharpe ratio, Sortino ratio, Treynor ratio, Jensen's Alpha, and Information ratio
+    - produces reports and plots for analysis of the trading strategy
+6. Event Loop: Running the backtesting engine by calling all the different function and steps 
+    - signals
+    - orders
+    - updates to portfolio
+    - performance logs
+
+Questions About The Engine Before Coding:
+- would the strategies be limited to ETFs like S&P 500, or would the entirety of the stock market be included
+- what are the parameters that would need to be passed to the engine (the trained hyper parameters or the exported model files)
+- Is it possible to have a day by day progression with the stocks bought and sold in a time lapse or would the final results and plots be the only way to visualize the progression
+- what would be the difference between the quantity and quality of data compared to the firms? Would the results go down comparatively since there is so much more data that could overwhelm the model
+- Design of the Dashboard:
+    - Do I get users to upload their models or have some sample variations of the more common models that they can tweak
+        - Buy and hold
+        - SMA 
+        - MACD
+        - RSI
+    - what parameters should i allow the users to tweak:
+- How would I simulate the realism/problems with back testing engines, would it change based on market, platform used to trade, trading volume, assets that being traded
+    - how would latency, liquidity, bet/ask be found? If there is not a way to calculated them then how much would they impact the performance per trade? 
+    - which impacts more, and how would this be measured, through real return rates from firms? That data would have to be public and firms would have it confidential, unless there is already a commonly agreed upon and public notation
+- What information should be outputted after the engine is finished running: 
+    - performance
+    - Profit/loss
+    - *Risk*
+- What kind of data to include? ==> for initial testing: (AAPL, SPY, BTC-USD), Final Testing use: Daily with 10+ years
+    - stocks
+    - Crypto
+    - OHLCV headers (Open, High, Low, Close, Volume)
+- Upon completion, how can i validate that my backtesting engine works?
+    - compare with other backtesting engines like Backtesting.py
+    - with the same stocks, rolling windows, and strategies to be tested
+- **Need to measure the amount of risk that the strategy is taking per trade**
+    - Position Size / Exposure: proportional to how much capital is allocated per trade
+    - Stop-Loss / Maximum Loss Per Trade: max amount you can lose before closing the trade, risk per trade
+    - Volatility-Based Risk: Volatility-Based Risk, Average True Range(ATR)
+    - Value at Risk (VaR): Measures the expected worst loss at a given confidence level
+        - ex: there’s a 5% chance this trade loses more than $X.
+    - Expected Shortfall (Conditional VaR): Measures average loss beyond VaR, giving a sense of tail risk
+        - useful for strategies that have a fat tail or high leverage
+    - Risk-Reward Ratio: Compare expected gain against max possible loss
+        - ex: risking $100 to potentially make $300 → 1:3 risk-reward
+    - Drawdown per Trade: Track the largest adverse move during the life of a trade
+        - Helps evaluate how much unrealized loss you were exposed to before exit
+
+11-08: 
+- From my current understanding, you would show the model all the data that you have for all stocks for a given day, from there it would create signals and which orders(stocks to buy/sell) 
+- And from there, the portfolio would update based on the profit/loss that the model made based on the trades that it made

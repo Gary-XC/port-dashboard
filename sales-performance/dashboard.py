@@ -5,7 +5,7 @@ from connection import *
 from KPI import *
 
 
-st.title("Sales Performance Dashboard")
+st.title("Sales Performance Dashboard ")
 
 # Filters
 with st.container():

@@ -1,0 +1,105 @@
+Research Report Writing Plan: Single-Stock Multi-Strategy Backtest
+Goal
+
+Study how increasingly complex trading strategies perform when applied to one stock over a fixed historical period.
+→ Focus on methodology, comparability, and progressive complexity (not portfolio diversification).
+
+1. Introduction (Plan: 1–2 pages)
+
+Explain what backtesting is and why it matters.
+
+Motivate the idea: you’re comparing strategy complexity under identical market conditions.
+
+Describe why you use a single stock (simplicity, fair comparison, interpretability).
+
+State your main questions:
+
+Does complexity improve performance?
+
+Are simple strategies more robust?
+
+2. Methodology (Plan: 2–3 pages)
+
+Data:
+
+What stock (e.g., AAPL), period (e.g., 2010–2025), frequency (daily).
+
+Source and any cleaning steps.
+
+Backtesting Setup:
+
+Capital, commissions, slippage assumptions.
+
+Event-driven or vectorized loop.
+
+Evaluation Metrics:
+
+CAGR, Sharpe ratio, drawdown, win rate, turnover, total return.
+
+3. Strategies (Plan: 3–4 pages total)
+
+Structure this section as a progression in complexity.
+Each subsection = one strategy + short description + rationale.
+
+Stage	Strategy	Focus
+1	Buy & Hold	Baseline comparison
+2	Single SMA	Simple trend-following
+3	Dual SMA (Golden Cross)	More refined trend logic
+4	MACD	Momentum-based
+5	RSI	Mean reversion
+6	MACD + RSI	Multi-indicator filter
+7	Volatility sizing	Risk-adjusted exposure
+
+(You can stop at 5–6 for a concise report.)
+
+4. Results & Comparative Analysis (Plan: 2–3 pages)
+
+For each strategy:
+
+Show equity curve and performance metrics table.
+
+Plot comparisons:
+
+Cumulative returns
+
+Drawdowns
+
+Rolling Sharpe or volatility
+
+Highlight key numerical differences and interpret them.
+
+5. Discussion (Plan: 1–2 pages)
+
+Interpret the results:
+
+Did complexity help or overfit?
+
+Which strategy handled drawdowns best?
+
+How did trend vs. mean reversion behave in different regimes?
+
+Discuss practical implications and realism (transaction costs, signal lag, etc.).
+
+6. Conclusion (Plan: 1 page)
+
+Summarize main insights:
+
+Complexity ≠ guaranteed improvement.
+
+Risk control and robustness often matter more.
+
+List limitations (single stock, fixed parameters).
+
+Suggest extensions:
+
+Multi-asset testing, regime detection, machine learning variants.
+
+Optional Enhancements
+
+Rolling backtests (e.g., test in 5-year segments).
+
+Stress tests in crash years.
+
+Out-of-sample validation to assess overfitting.
+
+Visual storytelling: side-by-side equity curves, heatmaps, drawdown charts.

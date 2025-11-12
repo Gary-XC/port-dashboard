@@ -10,8 +10,9 @@ def get_plot_data(start_date, end_date, category):
     try:
         with conn.cursor() as cur:
             query = sql.SQL("""
-                SELECT DATE(order_date) as date,
-                       SUM(price * quantity) as revenue
+                SELECT
+                    DATE(order_date) AS date,
+                    SUM((price::float8) * (quantity::float8))::float8 AS revenue
                 FROM public.sales_data
                 WHERE order_date BETWEEN %s AND %s
                   AND (%s = 'All Categories' OR categories = %s)
@@ -19,9 +20,13 @@ def get_plot_data(start_date, end_date, category):
                 ORDER BY date
             """)
             cur.execute(query, [start_date, end_date, category, category])
-            return pd.DataFrame(cur.fetchall(), columns=['date', 'revenue'])
+            df = pd.DataFrame(cur.fetchall(), columns=['date', 'revenue'])
     finally:
         release_connection(conn)
+    # final safeguard on types
+    df['date'] = pd.to_datetime(df['date'], errors='coerce')
+    df['revenue'] = pd.to_numeric(df['revenue'], errors='coerce')
+    return df
 
 def get_revenue_by_category(start_date, end_date, category):
     conn = get_connection()
@@ -30,8 +35,9 @@ def get_revenue_by_category(start_date, end_date, category):
     try:
         with conn.cursor() as cur:
             query = sql.SQL("""
-                SELECT categories,
-                       SUM(price * quantity) as revenue
+                SELECT 
+                    categories,
+                    SUM((price::float8) * (quantity::float8))::float8 AS revenue
                 FROM public.sales_data
                 WHERE order_date BETWEEN %s AND %s
                   AND (%s = 'All Categories' OR categories = %s)
@@ -39,9 +45,14 @@ def get_revenue_by_category(start_date, end_date, category):
                 ORDER BY revenue DESC
             """)
             cur.execute(query, [start_date, end_date, category, category])
-            return pd.DataFrame(cur.fetchall(), columns=['categories', 'revenue'])
+            df = pd.DataFrame(cur.fetchall(), columns=['categories', 'revenue'])
     finally:
         release_connection(conn)
+    
+    # 🔹 Enforce correct types just in case psycopg2 returns Decimal/text
+    df['revenue'] = pd.to_numeric(df['revenue'], errors='coerce')
+    return df
+
 
 def get_top_products(start_date, end_date, category):
     conn = get_connection()
@@ -50,8 +61,9 @@ def get_top_products(start_date, end_date, category):
     try:
         with conn.cursor() as cur:
             query = sql.SQL("""
-                SELECT product_names,
-                       SUM(price * quantity) as revenue
+                SELECT
+                    product_names,
+                    SUM( (COALESCE(price,0)::float8) * (COALESCE(quantity,0)::float8) )::float8 AS revenue
                 FROM public.sales_data
                 WHERE order_date BETWEEN %s AND %s
                   AND (%s = 'All Categories' OR categories = %s)
@@ -60,9 +72,14 @@ def get_top_products(start_date, end_date, category):
                 LIMIT 10
             """)
             cur.execute(query, [start_date, end_date, category, category])
-            return pd.DataFrame(cur.fetchall(), columns=['product_names', 'revenue'])
+            df = pd.DataFrame(cur.fetchall(), columns=['product_names', 'revenue'])
     finally:
         release_connection(conn)
+
+    # final type guarantees
+    df['revenue'] = pd.to_numeric(df['revenue'], errors='coerce')
+    df['product_names'] = df['product_names'].astype(str).str.strip()
+    return df
 
 def get_raw_data(start_date, end_date, category):
     conn = get_connection()
@@ -86,15 +103,21 @@ def get_raw_data(start_date, end_date, category):
         release_connection(conn)
 
 def plot_data(data, x_col, y_col, title, xlabel, ylabel, orientation='v'):
+    # ensure the specific columns you’ll plot are numeric/time
+    if y_col in data:
+        data[y_col] = pd.to_numeric(data[y_col], errors='coerce')
+    if x_col in data:
+        data[x_col] = pd.to_datetime(data[x_col], errors='coerce')
+
+    data = data.dropna(subset=[x_col, y_col]).sort_values(x_col)
+
     fig, ax = plt.subplots(figsize=(10, 6))
     if not data.empty:
         if orientation == 'v':
-            ax.bar(data[x_col], data[y_col])
+            ax.bar(data[x_col], data[y_col].values)
         else:
-            ax.barh(data[x_col], data[y_col])
-        ax.set_title(title)
-        ax.set_xlabel(xlabel)
-        ax.set_ylabel(ylabel)
+            ax.barh(data[x_col].astype(str), data[y_col].values)
+        ax.set_title(title); ax.set_xlabel(xlabel); ax.set_ylabel(ylabel)
         plt.xticks(rotation=45)
     else:
         ax.text(0.5, 0.5, "No data available", ha='center', va='center')

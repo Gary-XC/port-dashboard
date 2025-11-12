@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
-.vscode
+.vscode/settings.json
 
 ProjectList.txt
 sales-performance/.env
+order.txt

@@ -1,8 +1,18 @@
 {
     "cSpell.words": [
+        "backtest",
+        "backtester",
+        "Backtesting",
+        "Bollinger",
         "getconn",
+        "LSTM",
         "minconn",
         "nrows",
-        "putconn"
+        "OHLCV",
+        "putconn",
+        "Sortino",
+        "Treynor",
+        "walkforward",
+        "xticks"
     ]
 }

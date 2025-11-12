@@ -1,3 +1,5 @@
+jupyter
+
 streamlit
 pandas
 matplotlib
@@ -7,3 +9,5 @@ polars
 
 psycopg2-binary 
 python-dotenv
+
+yfinance

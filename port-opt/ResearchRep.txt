@@ -1,0 +1,58 @@
+Portfolio Optimization Research Project:
+
+Objective:
+
+To explore quantitative techniques for constructing and optimizing investment portfolios
+
+Compare traditional models (Mean-Variance, Risk Parity) with modern approaches (Black-Litterman, ML-based forecasts)
+
+Evaluate how portfolio composition and performance change under different risk preferences and market conditions
+
+Methodology:
+
+Collect and preprocess financial data (daily/weekly prices, risk-free rate, sector classification)
+
+Compute return, volatility, covariance, and correlation matrices
+
+Implement portfolio optimization algorithms:
+
+Markowitz Mean-Variance Optimization
+
+Risk Parity Portfolio
+
+Black-Litterman Model
+
+Machine Learning Forecast Integration (optional)
+
+Conduct backtesting over historical periods to assess stability and performance
+
+Compare Sharpe ratio, max drawdown, annualized volatility, and cumulative return across models
+
+Tools:
+Python, Pandas, NumPy, PyPortfolioOpt, Scikit-learn, Matplotlib, Seaborn, Plotly
+
+Results:
+
+Efficient frontier and optimal portfolio weights visualization
+
+Comparison of models under different market regimes (bull/bear)
+
+Analysis of diversification benefits and risk-adjusted performance
+
+Discussion of practical limitations (data quality, overfitting, transaction costs)
+
+Conclusion:
+
+Summarize which optimization method performed best under different conditions
+
+Discuss potential improvements (e.g., dynamic weighting, alternative risk metrics)
+
+Suggest applications for real-world portfolio management and quant research roles
+
+Data:
+
+Source: Yahoo Finance / Alpha Vantage / FRED
+
+Assets: 5–10 diversified equities or ETFs across sectors
+
+Time Period: 5–10 years of historical data

@@ -1,0 +1,83 @@
+What Traders Look For in Candle Stick Graphs:
+- trend direction (moving up or down)
+- market context (are more people supporting or resisting the way the market is moving)
+- confirming the direction and context using the volume for confirmation
+- exit and entry opportunities
+
+They are used to detect when the market is going to move fast(breakout) or reverse hard (mean reversion)
+
+Patterns Are used to Find:
+- reversals
+    - market was moving 1 way before suddenly changing directions
+    - can show that the previous trend is weakening and show momentum shifts
+- continuations
+    - trend or pattern pauses for a bit before continuing on the same path
+    - confirming that the previous pattern is still strong
+    - Example: price is moving up, pauses for a bit, moves sideways, before continuing to move up
+- breakouts
+    - stuck between a low and high zone, before breaking outs (the price was trapped, now its free) --> (could possibly lead to getting stuck again)
+    - Example: price is fluctuating between 100 and 105
+        - if the price goes above 105 then it is a upwards breakout
+        - if the price goes below 100, then it is a downwards breakout
+    - breakouts lead to big moves since:
+        - traders jump in (buying the "dip" for a downwards breakout)
+        - increase in momentum with a upwards breakout
+- failed moves, fake outs
+    - when a price looks like its going to break out, but quickly goes the opposite direction
+    - Example: price breaks above resistance --> looking bullish
+        - before suddenly and immediately falling back down
+    - They are traps, hard reversing because many traders get fooled
+    - happening when:
+        - Algorithms test liquidity (when algorithms are tested for sudden and large drops in price)
+        - retail traders overact (hedge funds and big banks)
+        - big players force weak players to exit (banks, hedge funds, rich traders)
+
+Extra Conditions(Indicators) That Traders Add:
+- Trend filters
+    - only trade bullish patterns if its above 20 ema (exponential moving average)
+    - Exponential Moving Average: moving average that places more emphasis on recent data points, making more sensitive to recent price changes
+    - https://www.investopedia.com/terms/e/ema.asp
+- Support/Resistance 
+    - https://www.investopedia.com/trading/support-and-resistance-basics/
+    - resistance is the point of an uptrend where it is expected to pause due to the amount of people selling (supply) (the asset has hit a price where a majority of people believe to be the ceiling, won't rise any higher and sell for a profit)
+        - sellers outnumber buyers (supply > demand)
+    - support is the point of a downtrend where it is expected to pause due to the amount of people buying(demand), the asset has hit a floor where the majority of people believe that it won't go any lower, and as such is the optimal time to enter the market
+        - buyers outnumber sellers (demand > supply)
+    - they can be identified using trend lines and moving averages
+    - support and resistance are not exact points, but are usually zones where prices are expected to react based on the public perception, NOT A RULE
+- Market Structure for the map, the overall layout of the market (roadmap showing where the price will likely go next)
+    - Higher highs and higher lows signify an uptrend
+    - lower highs and lower lows signify a downtrend
+    - consolidation is when an asset's price stays between within set trading levels (support and resistance levels) a sign of market indecisiveness
+    - https://www.investopedia.com/terms/c/consolidation.asp
+
+Important Concepts:
+- Volume Profile basics
+    - High volume nodes (HVN) 
+        - where there are stable price zones, prices tend to stay in that area 
+    - Low volume notes (LVN) 
+        - are rejection zones, places where the price bounces (will bounce back to after reaching the support level) or slices
+        - where the price moves quickly and cleanly through a price level or zone, with little or no resistance
+    - Point of control
+        - https://trendspider.com/learning-center/understanding-point-of-control-a-guide-for-investors-and-traders/ 
+        - most traded price levels with the highest volumes of trades 
+        - indicates the highest liquidity and traded volume
+        - identifies support and resistance
+        - provides insight into market sentiment, if PoC is above the current price it might be bearish, and if below, bullish
+        - and market reversals, if price action diverges from the PoC, a market reversal might be incoming
+- **Risk Management**
+    - never risking more than 0.5-1% per trade
+    - having a stop loss
+    - keeping risk to reward at a ratio of 1:1.5
+    - aim for a win rate of 40-60% 
+    - if there are net losses of:
+        - 5%, recoverable
+        - 30%, very difficult to recover
+        - 50%, need a return of 100% to recover from
+- Psychological traps
+    - over chasing moves, when you are late to a pattern
+    - over trading out of boredom
+    - revenge or chasing after losses
+    - confirmation bias, thinking that this pattern has to work
+    - fear of missing out, leading to losses
+    - Think: my setup does not have to work every time, it just has to be profitable over 100 trades
